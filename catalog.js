@@ -20,6 +20,18 @@ const sources = {
     label: "富达投教《Company Valuation Ratios》",
     url: "https://www.fidelity.com/learning-center/trading-investing/fundamental-analysis/company-valuation-ratios",
   },
+  dividendPayout: {
+    label: "富达投教《What is a dividend?》中的股息支付率说明",
+    url: "https://www.fidelity.com/learning-center/smart-money/what-is-a-dividend",
+  },
+  advanceDecline: {
+    label: "StockCharts ChartSchool《Advance-Decline Line》",
+    url: "https://chartschool.stockcharts.com/table-of-contents/market-indicators/advance-decline-line",
+  },
+  vix: {
+    label: "芝加哥期权交易所（Cboe）关于 VIX 期限与年化读数的说明",
+    url: "https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ",
+  },
   movingAverage: {
     label: "富达技术指标指南《Simple Moving Average》",
     url: "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma",
@@ -51,6 +63,10 @@ const sources = {
   bondYields: {
     label: "深交所投教《债券初印象（下）》",
     url: "https://investor.szse.cn/warning/activities/bondIntroduction/t20210429_585717.html",
+  },
+  yieldToCall: {
+    label: "美国金融业监管局（FINRA）《Understanding Bond Yield and Return》",
+    url: "https://www.finra.org/investors/insights/bond-yield-return",
   },
   basisPoint: {
     label: "美国证监会 Investor.gov《Basis Point》",
@@ -124,6 +140,10 @@ const sources = {
     label: "挪威央行投资管理部门《GIPS Manual》信息比率计算说明（PDF）",
     url: "https://www.nbim.no/contentassets/9d31252607434303a4e6a590fa6da110/norges-bank-investment-management-gips-manual-2016.pdf",
   },
+  sortino: {
+    label: "芝商所投教资料《Sortino: A “Sharper” Ratio》（PDF）",
+    url: "https://www.cmegroup.com/content/dam/cmegroup/education/files/sortino-a-sharper-ratio.pdf",
+  },
   fundTurnover: {
     label: "美国证监会 Form N-1A 的投资组合换手率填报说明（PDF）",
     url: "https://www.sec.gov/about/forms/form-n-1a.pdf",
@@ -168,6 +188,14 @@ const sources = {
     label: "国际清算银行（BIS）有效汇率指数编制说明",
     url: "https://data.bis.org/topics/EER",
   },
+  dollarIndex: {
+    label: "洲际交易所（ICE）关于美元指数篮子与权重的说明",
+    url: "https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-currency-indices",
+  },
+  grainStocksToUse: {
+    label: "伊利诺伊大学 farmdoc daily 关于美国玉米、大豆和小麦库存消费比的说明",
+    url: "https://farmdocdaily.illinois.edu/2021/06/stock-to-use-ratios-of-us-corn-soybeans-and-wheat-since-1960.html",
+  },
   contractSize: {
     label: "CME Group《Learn About Contract Specifications》",
     url: "https://www.cmegroup.com/education/courses/introduction-to-futures/learn-about-contract-specifications",
@@ -207,6 +235,10 @@ const sources = {
   marketCap: {
     label: "CoinGecko《What Is Market Cap in Crypto?》",
     url: "https://www.coingecko.com/learn/what-is-market-cap-in-crypto",
+  },
+  mvrv: {
+    label: "Glassnode 链上指标指南《MVRV Ratio》",
+    url: "https://docs.glassnode.com/further-information/metric-guides/mvrv/mvrv-ratio",
   },
   dilutedValue: {
     label: "CoinGecko 关于总供应量与 FDV 的口径说明",
@@ -312,6 +344,34 @@ const sources = {
     label: "国家外汇管理局《国际收支平衡表编制原则与指标说明》",
     url: "https://www.safe.gov.cn/safe/2015/1230/6080.html",
   },
+  outputGap: {
+    label: "圣路易斯联储《Understanding Potential GDP and the Output Gap》",
+    url: "https://www.stlouisfed.org/open-vault/2021/august/understanding-potential-gdp-and-output-gap",
+  },
+  hourlyProductivity: {
+    label: "经济合作与发展组织（OECD）《GDP per hour worked》",
+    url: "https://www.oecd.org/en/data/indicators/gdp-per-hour-worked.html",
+  },
+  coreInflation: {
+    label: "国家统计局关于扣除食品和能源价格的核心 CPI 的答记者问",
+    url: "https://www.stats.gov.cn/sj/sjjd/202302/t20230202_1896255.html",
+  },
+  fixedAssetInvestment: {
+    label: "国家统计局《2025年全国固定资产投资基本情况》附注",
+    url: "https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260119_1962326.html",
+  },
+  urbanization: {
+    label: "国家统计局《常住人口城镇化率如何测算》",
+    url: "https://www.stats.gov.cn/zs/tjws/tjzb/202301/t20230101_1903783.html",
+  },
+  moneyVelocity: {
+    label: "圣路易斯联储 FRED 关于美国 M2 流通速度的序列说明",
+    url: "https://fred.stlouisfed.org/series/M2V",
+  },
+  governmentDebt: {
+    label: "欧盟统计局关于一般政府债务结构的统计口径",
+    url: "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10dd_sgd_esms.htm",
+  },
 };
 
 const categories = [
@@ -337,6 +397,24 @@ const categories = [
         source: "constantPrices",
       },
       {
+        name: "产出缺口", english: "Output gap", aliases: "GDP缺口 潜在产出 产出缺口率",
+        question: "实际产出与经济能够持续实现的产出相差多少？", unit: "%",
+        meaning: "潜在 GDP 是对劳动力和资本在可持续利用水平下所能创造的产出的估计。用同一时期、同一价格基准的实际 GDP 与它比较，正值表示实际产出高于潜在水平。",
+        formula: "产出缺口 =（实际 GDP − 潜在 GDP）÷ 潜在 GDP × 100%",
+        example: "按同一基年价格，今年实际 GDP 为 980 亿元，估算的潜在 GDP 为 1000 亿元，产出缺口为 −2%。",
+        note: "潜在产出需要估算。如果潜在 GDP 下修到 990 亿元，即使实际 GDP 未变，缺口也会缩小到约 −1.01%。",
+        source: "outputGap",
+      },
+      {
+        name: "每小时劳动生产率", english: "GDP per hour worked", aliases: "每工时GDP 每小时产出 工时生产率 劳动生产率 labour productivity labor productivity",
+        question: "把全国的产出平摊到实际工作时间，每小时创造多少价值？", unit: "美元/小时",
+        meaning: "用一个经济体的 GDP 除以全部就业人员同期的实际工作总时数。OECD 比较各国生产率水平时，将现价 GDP 按购买力平价折算为美元。",
+        formula: "每小时劳动生产率 = 按购买力平价折算的 GDP ÷ 实际工作总时数",
+        example: "一年的 GDP 按购买力平价折合 120 亿美元，全部就业人员共工作 2 亿小时，每小时产出为 60 美元。",
+        note: "设备、技术和工作组织都会影响每小时产出。追踪同一经济体的实际生产率增长时，GDP 要按不变价格计算。",
+        source: "hourlyProductivity",
+      },
+      {
         name: "GDP 平减指数", english: "GDP deflator", aliases: "GDP缩减指数 国内生产总值平减指数 国内生产总值缩减指数",
         question: "国内生产的最终产品和服务，整体价格比基年高多少？", unit: "点",
         meaning: "用同一期的名义 GDP 和实际 GDP 算出一个价格指数，基年为 100。它涵盖计入国内产出的消费品、投资品和服务等。",
@@ -353,6 +431,15 @@ const categories = [
         example: "同一基期的 CPI 从去年同月的 105 升到本月的 107.1，同比指数为 102，即居民消费价格同比上涨 2%。",
         note: "如果同比涨幅从 3% 降到 2%，本月价格总体仍高于去年同月。每个家庭感受到的涨幅还取决于自己的支出构成。",
         source: "consumerPrices",
+      },
+      {
+        name: "核心 CPI 同比涨幅", english: "Core CPI inflation, year over year", aliases: "核心通胀 核心居民消费价格指数 核心CPI CoreCPI",
+        question: "扣除食品和能源后，其余消费品和服务的价格比去年同月变了多少？", unit: "%",
+        meaning: "中国的核心 CPI 从居民消费篮子中剔除食品和能源，再汇总其余项目的价格变化。用同一基期的核心指数计算同比，可以减少食品和能源短期波动的影响。",
+        formula: "核心 CPI 同比涨幅 =（本月核心指数 ÷ 上年同月核心指数 − 1）× 100%",
+        example: "同一基期的核心 CPI 去年同月为 104，本月为 105.56，核心消费价格同比上涨 1.5%。",
+        note: "例如油价大跌时，总体 CPI 的同比涨幅可能低于核心 CPI。要衡量家庭全部消费的价格变化，可以同时看总体 CPI。",
+        source: "coreInflation",
       },
       {
         name: "工业生产者出厂价格指数", english: "Producer price index for industrial products", symbol: "PPI", aliases: "生产者价格指数 工业品出厂价格 工厂价格",
@@ -380,6 +467,24 @@ const categories = [
         example: "一家工厂本季度能持续生产价值 2 亿元的产品，实际产值为 1.6 亿元，产能利用率为 80%。",
         note: "春节停工和设备检修都会影响季度读数。判断一个行业的利用率高低，可以先与这个行业历年同季的水平比较。",
         source: "capacityUtilization",
+      },
+      {
+        name: "固定资产投资同比增速（不含农户）", english: "Growth in fixed asset investment excluding rural households", aliases: "固投 FAI 固定资产投资增速 累计投资增速",
+        question: "今年以来完成的固定资产投资，比上年同期增加了多少？", unit: "%",
+        meaning: "中国这项统计涵盖计划总投资 500 万元及以上的建设项目投资，以及房地产开发项目投资。累计同比比较两年相同月份区间内完成的投资额。",
+        formula: "累计同比增速 =（本年累计投资额 ÷ 上年同期可比投资额 − 1）× 100%",
+        example: "今年 1 至 5 月完成投资 315 亿元，上年同期按可比口径为 300 亿元，前五个月累计同比增长 5%。",
+        note: "统计范围调整或经济普查可能修订同期基数。复算时使用本次统计的可比基数，单月走势则要看当月数据。",
+        source: "fixedAssetInvestment",
+      },
+      {
+        name: "常住人口城镇化率", english: "Urban share of the resident population", aliases: "城镇化率 常住人口城市化率 urbanization rate urbanisation",
+        question: "每 100 名常住居民中，约有多少人住在城镇？", unit: "%",
+        meaning: "中国按常住地及统计上的城乡划分归类人口。计算一个地区的年末城镇化率时，分子和分母取同一地区、同一时点。",
+        formula: "常住人口城镇化率 = 城镇常住人口 ÷ 全部常住人口 × 100%",
+        example: "某地年末常住人口 200 万人，其中 130 万人住在城镇，城镇化率为 65%。若上年为 64%，本年提高了 1 个百分点。",
+        note: "户籍仍在乡村、常住地已在城镇的人也计入城镇常住人口。城镇范围扩大也会改变这个比例。",
+        source: "urbanization",
       },
       {
         name: "城镇调查失业率", english: "Surveyed urban unemployment rate", aliases: "城镇失业率 调查失业率 城镇就业",
@@ -436,6 +541,15 @@ const categories = [
         source: "financialStatistics",
       },
       {
+        name: "M2 货币流通速度", english: "Velocity of M2 money stock", symbol: "M2V", aliases: "货币周转速度 广义货币流通速度 M2流通速度",
+        question: "平均每 1 美元广义货币对应多少美元的年化名义产出？", unit: "次/年",
+        meaning: "美国 FRED 的 M2V 按季发布。分子用该季度经季节调整并折算成年率的名义 GDP，分母用当季经季节调整的平均 M2 余额。",
+        formula: "M2 流通速度 = 当季年化名义 GDP ÷ 当季平均 M2",
+        example: "当季名义 GDP 折合年率为 30 万亿美元，平均 M2 为 20 万亿美元，流通速度为每年 1.5 次。",
+        note: "这个比率随名义产出和货币余额共同变化。即使 M2 持平，物价上涨也可能通过名义 GDP 推高流通速度。",
+        source: "moneyVelocity",
+      },
+      {
         name: "社会融资规模存量", english: "Aggregate financing to the real economy (stock)", aliases: "社融 社融存量 社会融资余额 TSF AFRE",
         question: "截至月末，实体经济从金融体系获得的融资余额是多少？", unit: "万亿元",
         meaning: "中国社融统计涵盖对实体经济发放的贷款、企业债券、政府债券、非金融企业境内股票融资等。存量看期末各项融资的余额。",
@@ -443,6 +557,15 @@ const categories = [
         example: "月末，对实体经济发放的人民币贷款余额为 270 万亿元，政府债券为 90 万亿元，其余社融项目合计 80 万亿元，社融存量为 440 万亿元。",
         note: "观察一个月内实体经济获得了多少融资，可查同期的社融增量。比较存量规模时要对齐统计时点。",
         source: "financialStatistics",
+      },
+      {
+        name: "一般政府债务占 GDP 比重", english: "General government gross debt to GDP", aliases: "政府债务率 政府负债率 公共债务占GDP debt-to-GDP",
+        question: "年末政府债务余额相当于当年经济产出的多少？", unit: "%",
+        meaning: "欧盟《马斯特里赫特条约》口径按面值汇总一般政府的货币与存款、债务证券和贷款负债，并抵销政府部门之间的债权债务。",
+        formula: "政府债务占比 = 年末一般政府合并债务余额 ÷ 全年名义 GDP × 100%",
+        example: "某国年末一般政府合并债务为 6000 亿欧元，全年名义 GDP 为 1 万亿欧元，债务占 GDP 的 60%。",
+        note: "分子是年末存量，分母是全年产出。即使债务余额持平，名义 GDP 上升也会使这一比例下降。",
+        source: "governmentDebt",
       },
       {
         name: "货物贸易差额", english: "Merchandise trade balance", aliases: "贸易顺差 贸易逆差 进出口差额 货物净出口 货物进出口",
@@ -502,6 +625,15 @@ const categories = [
         example: "过去一年每股分两次红，各 0.30 元。按 20 元股价计算，股息率为 0.60 ÷ 20 = 3%。",
         note: "比较时核对分红期间与税前、税后口径。下一次实际分红仍取决于公司的分配方案。",
         source: "stockStats",
+      },
+      {
+        name: "股息支付率", english: "Dividend payout ratio", symbol: "DPR", aliases: "股利支付率 派息比率 现金分红比例 分红率",
+        question: "普通股股东应占的年度利润中，公司拿出多少派发现金股息？", unit: "%",
+        meaning: "将归属于该年度的普通股现金股息与同年度归属于普通股股东的净利润相比。股数稳定时，也可以直接用每股数据计算。",
+        formula: "股息支付率 = 普通股现金股息总额 ÷ 普通股股东应占净利润 × 100%",
+        example: "公司全年每股盈利 2 元，针对当年利润每股派息 0.60 元，股息支付率为 30%。同一笔股息按 20 元股价计算，股息率为 3%。",
+        note: "若分红和净利润不变，股价波动只会改变股息率。亏损年份解读分红时，可直接查看派息金额与可用现金。",
+        source: "dividendPayout",
       },
       {
         name: "换手率", english: "Turnover rate", aliases: "股本换手率 成交量",
@@ -592,6 +724,24 @@ const categories = [
         example: "公司收入 8000 万元，营业成本 5200 万元，毛利率为 2800 ÷ 8000 = 35%。每 100 元收入留下 35 元毛利。",
         note: "从毛利到净利润，还要计入销售和管理费用、财务费用、所得税等项目。跨公司比较时要核对成本归类。",
         source: "returnOnEquity",
+      },
+      {
+        name: "腾落线", english: "Advance-decline line", symbol: "A/D Line", aliases: "ADL A/D 涨跌线 上涨下跌线 涨跌家数 市场宽度",
+        question: "这段行情中，参与上涨的股票多，还是参与下跌的多？", unit: "累计只数",
+        meaning: "在选定的股票范围内，按收盘价相对前收盘价的变化，逐日统计上涨与下跌的股票数，把两者之差加到前一天的读数上。持平股票当日贡献为零。",
+        formula: "今日腾落线 = 昨日腾落线 + 今日上涨只数 − 今日下跌只数",
+        example: "昨日腾落线为 1000，今日有 320 只上涨、250 只下跌、30 只持平，新读数为 1070。",
+        note: "每只股票权重相同。若少数大市值股票推高市值加权指数，多数股票却下跌，腾落线仍可能走低。改变累计起点会平移整条线。",
+        source: "advanceDecline",
+      },
+      {
+        name: "标普 500 波动率指数", english: "Cboe Volatility Index", symbol: "VIX", aliases: "恐慌指数 隐含波动率 标普500波动率指数 芝加哥期权交易所",
+        question: "标普 500 指数期权的报价隐含了未来 30 天多大的波动？", unit: "指数点",
+        meaning: "Cboe 汇集多个行权价的标普 500 指数期权报价，将相邻到期日的隐含方差换算为固定 30 天期限，再用年化波动率表示。",
+        formula: "VIX = 100 × √（30 天隐含方差的年化值）",
+        example: "若年化隐含方差为 0.04，VIX 就是 20 点。按 30 天折算，这段期间的隐含波动率约为 20% × √(30 ÷ 365) = 5.73%。",
+        note: "读数越高，期权报价隐含的波动越大。市场上涨和下跌都能产生波动，实际变动幅度要用之后的行情计算。",
+        source: "vix",
       },
       {
         name: "简单移动平均线", english: "Simple moving average", symbol: "SMA", aliases: "MA 均线 五日均线 MA5 MA20 移动均线",
@@ -687,6 +837,15 @@ const categories = [
         example: "买入全价 96 元，一年后一次收回本金 100 元与利息 4 元。到期收益率为 104 ÷ 96 − 1 ≈ 8.33%。",
         note: "提前卖出、发行人违约或中途票息的再投资利率变化，都可能使实际回报偏离报价时的到期收益率。",
         source: "bondYields",
+      },
+      {
+        name: "赎回收益率", english: "Yield to call", symbol: "YTC", aliases: "提前赎回收益率 可赎回债券 首次赎回收益率",
+        question: "如果发行人在首个可赎回日赎回债券，按今天的买入价计算，年收益率是多少？", unit: "% / 年",
+        meaning: "按约定的赎回日期和赎回价列出剩余现金流，包括截至赎回日的票息。使这些现金流现值之和等于买入全价的折现率，就是该情景下的赎回收益率。",
+        formula: "买入全价 = 截至赎回日的各期票息现值之和 + 赎回价现值（按 YTC 折现）",
+        example: "刚付完息时以 100 元买入，一年后首次可按 101 元赎回，届时另付票息 4 元。若如期赎回，YTC 为 105 ÷ 100 − 1 = 5%。",
+        note: "发行人有权决定是否行使赎回权。若有多个可赎回日，可分别代入各日的赎回价，再与持有至到期的收益率对照。",
+        source: "yieldToCall",
       },
       {
         name: "基点", english: "Basis point", symbol: "bp", aliases: "bps BP 个基点 百分点",
@@ -856,6 +1015,15 @@ const categories = [
         source: "fundRisk",
       },
       {
+        name: "索提诺比率", english: "Sortino ratio", aliases: "索提诺指数 索蒂诺比率 下行风险调整收益 Sortino",
+        question: "每承担一单位低于目标回报的风险，基金平均获得多少超目标收益？", unit: "无量纲",
+        meaning: "先设定每期目标收益率。低于目标的各期计入差额平方，达到目标的各期记零。用全部期数求平均后开平方，得到下行偏差。",
+        formula: "月度索提诺比率 =（月收益率算术平均值 − 月目标收益率）÷ 月下行偏差",
+        example: "月目标为 0%，四个月分别收益 3%、2%、1%、−2%。月均收益为 1%，下行偏差为 √[(2%)² ÷ 4] = 1%，月度索提诺比率为 1。",
+        note: "比较两只基金时要使用相同的目标收益率、观测频率和区间。若各月都达到目标，下行偏差为零，比率无法计算。",
+        source: "sortino",
+      },
+      {
         name: "跟踪差异", english: "Tracking difference", symbol: "TD", aliases: "跟踪差额 跟踪偏离度 基准收益差",
         question: "选定这段时间，指数基金跑赢或跑输基准多少？", unit: "个百分点",
         meaning: "把同一期间的基金总收益率减去基准总收益率，有正负号。负数表示基金落后于基准。",
@@ -996,6 +1164,15 @@ const categories = [
         source: "crossAndForwardRates",
       },
       {
+        name: "美元指数", english: "ICE U.S. Dollar Index", symbol: "DXY", aliases: "USDX US Dollar Index 美指 美汇指数",
+        question: "美元相对 ICE 选定的六种货币，整体走强还是走弱？", unit: "指数点",
+        meaning: "美元指数对欧元、日元、英镑、加元、瑞典克朗和瑞士法郎按固定权重取几何平均。计算变动时，可先把各汇率统一为每美元可兑换的外币数量。",
+        formula: "本期 DXY = 上期 DXY × 六项汇率变动倍数的加权几何平均值",
+        example: "若每美元可兑换的欧元增加 2%，其余五项汇率持平，按欧元权重 57.6% 计算，指数从 100 升至 100 × 1.02^0.576 ≈ 101.15。",
+        note: "欧元在这个篮子中占比最大。比较 DXY 与覆盖更多贸易伙伴的美元指数时，先核对两者包括哪些货币、各占多少权重。",
+        source: "dollarIndex",
+      },
+      {
         name: "名义有效汇率", english: "Nominal effective exchange rate", symbol: "NEER", aliases: "名义有效汇率指数 贸易加权汇率 一篮子货币",
         question: "本币相对一篮子贸易伙伴货币，总体升值还是贬值？", unit: "指数点",
         meaning: "按 BIS 口径，先统一各双边汇率的方向，使本币升值时读数上升，再按贸易权重计算几何平均。",
@@ -1053,6 +1230,15 @@ const categories = [
         example: "期初 1000 手，一对交易双方各新开 10 手，另一对各平掉 3 手，期末持仓量为 1007 手。",
         note: "一方开仓、另一方平仓时，成交量会增加，持仓量可以持平。比较数据时需对齐合约月份和统计口径。",
         source: "openInterest",
+      },
+      {
+        name: "谷物库存消费比", english: "Grain stocks-to-use ratio", aliases: "库消比 库存使用比 库存用量比 期末库存消费比 stocks-to-use",
+        question: "一个销售年度结束时，剩余库存相当于全年用量的多少？", unit: "%",
+        meaning: "在美国谷物供需表中，用销售年度期末库存与同一年度的总用量相比。美国玉米的总用量包括国内使用量和出口量。",
+        formula: "美国谷物库存消费比 = 期末库存 ÷（年度国内使用量 + 年度出口量）× 100%",
+        example: "某销售年度，美国玉米国内使用 3 亿吨、出口 0.5 亿吨，期末库存 0.35 亿吨，库存消费比为 10%。",
+        note: "同一种谷物的比率下降，表示相对用量的库存缓冲变薄。比较不同报告时，先对齐作物、地区、销售年度和预测日期。",
+        source: "grainStocksToUse",
       },
       {
         name: "期现基差", english: "Basis", aliases: "基差 现货升水 现货贴水 期现价差",
@@ -1130,6 +1316,15 @@ const categories = [
         example: "单价为 2 美元，流通 3000 万枚，流通市值为 6000 万美元。",
         note: "锁仓和团队持币等分类可能影响流通量。市值按参考单价估算，大额出售的实际成交均价可能不同。",
         source: "marketCap",
+      },
+      {
+        name: "比特币市值与已实现市值比率", english: "Market value to realized value", symbol: "MVRV", aliases: "市值实现价值比 已实现市值比 链上估值 BTC MVRV",
+        question: "按现价计算的比特币市值，是按最近一次链上移动价格估值的多少倍？", unit: "倍",
+        meaning: "市值按当前价格给供应量估值。已实现市值把每笔尚未花费的交易输出按其上次移动时的比特币价格估值，再加总。",
+        formula: "MVRV = 比特币市值 ÷ 同期比特币已实现市值",
+        example: "同一时点，市值为 6000 亿美元，已实现市值为 4000 亿美元，MVRV 为 1.5，即市值高出这一链上估值 50%。",
+        note: "持有人在自己的钱包间转账也会更新链上移动价格。由此估算的成本可能与投资者实际支付的买入价不同。",
+        source: "mvrv",
       },
       {
         name: "完全稀释估值", english: "Fully diluted valuation", symbol: "FDV", aliases: "全稀释市值 全流通市值",
